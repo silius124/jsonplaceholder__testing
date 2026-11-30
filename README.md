@@ -15,6 +15,7 @@
 ---
 
 ## Структура проекта
+```
 src
 ├── main/java/com/jsonplaceholder/project
 └── test
@@ -23,6 +24,7 @@ src
 │   ├── models/       # POJO модели для сериализации/десериализации JSON
 │   └── tests/       # Тестовые сценарии (UI и API)
 └── resources/       # Конфигурационные файлы (.properties), тестовые данные
+```
 
 
 ## Покрытие тестами
