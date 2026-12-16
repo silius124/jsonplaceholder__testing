@@ -25,4 +25,11 @@ public class UserClient {
                 .when()
                 .post("/users");
     }
+
+    public static Response updateUser(UserData user){
+        return given()
+                .body(user)
+                .when()
+                .put("/users/1");
+    }
 }
