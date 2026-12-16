@@ -1,5 +1,6 @@
 package com.jsonplaceholder.project.tests;
 
+import com.github.javafaker.Faker;
 import com.jsonplaceholder.project.api.clients.UserClient;
 import com.jsonplaceholder.project.api.spec.Specifications;
 import com.jsonplaceholder.project.models.AddressData;
@@ -82,10 +83,32 @@ public class UsersTest {
         UserData userResponse =  UserClient.createUser(user).then().extract().as(UserData.class);
 
         assertAll("Проверка созданного пользователя",
+                () -> assertEquals(user.getId(), userResponse.getId()),
                 () -> assertEquals(user.getName(), userResponse.getName()),
                 () -> assertEquals(user.getUsername(), userResponse.getUsername()),
                 () -> assertEquals(user.getEmail(), userResponse.getEmail()),
                 () -> assertEquals(user.getAddress().getCity(), userResponse.getAddress().getCity())
         );
+    }
+
+    @Test
+    @DisplayName("Проверка полного обновления пользователя")
+    public void updateUser(){
+        Specifications.installSpecification(Specifications.requestSpecification(), Specifications.responseSpecification(200));
+        Faker faker = new Faker();
+        UserData updateUser = new UserData(1, faker.name().name(), faker.funnyName().name(),faker.internet().emailAddress(), new AddressData(faker.address().streetName(),faker.address().citySuffix(),faker.address().city(), faker.address().zipCode(),new GeoData(faker.number().randomDouble(10,-10,100)+"", faker.number().randomDouble(10,-10,100)+"")),faker.phoneNumber().phoneNumber(),faker.internet().domainName(),new CompanyData(faker.company().name(),faker.company().catchPhrase(),faker.company().bs()));
+
+        UserData userResponse = UserClient.updateUser(updateUser).then().extract().as(UserData.class);
+
+        assertAll("Проверка полного изменения пользователя",
+                () -> assertEquals(updateUser.getName(), userResponse.getName()),
+                () -> assertEquals(updateUser.getUsername(), userResponse.getUsername()),
+                () -> assertEquals(updateUser.getEmail(), userResponse.getEmail()),
+                () -> assertEquals(updateUser.getPhone(), userResponse.getPhone()),
+                () -> assertEquals(updateUser.getWebsite(), userResponse.getWebsite()),
+                () -> assertEquals(updateUser.getAddress().getCity(), userResponse.getAddress().getCity()),
+                () -> assertEquals(updateUser.getCompany().getName(), userResponse.getCompany().getName())
+        );
+
     }
 }
