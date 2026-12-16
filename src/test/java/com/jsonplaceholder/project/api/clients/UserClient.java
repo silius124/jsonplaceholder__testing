@@ -3,6 +3,8 @@ package com.jsonplaceholder.project.api.clients;
 import com.jsonplaceholder.project.models.UserData;
 import io.restassured.response.Response;
 
+import java.util.Map;
+
 import static io.restassured.RestAssured.given;
 
 public class UserClient {
@@ -31,5 +33,12 @@ public class UserClient {
                 .body(user)
                 .when()
                 .put("/users/1");
+    }
+
+    public static Response partialUpdateUser(Map<String, String> changeUser){
+        return given()
+                .body(changeUser)
+                .when()
+                .patch("/users/1");
     }
 }
