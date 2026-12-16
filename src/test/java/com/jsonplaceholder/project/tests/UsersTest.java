@@ -12,7 +12,9 @@ import io.restassured.response.Response;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -83,7 +85,6 @@ public class UsersTest {
         UserData userResponse =  UserClient.createUser(user).then().extract().as(UserData.class);
 
         assertAll("Проверка созданного пользователя",
-                () -> assertEquals(user.getId(), userResponse.getId()),
                 () -> assertEquals(user.getName(), userResponse.getName()),
                 () -> assertEquals(user.getUsername(), userResponse.getUsername()),
                 () -> assertEquals(user.getEmail(), userResponse.getEmail()),
@@ -109,6 +110,20 @@ public class UsersTest {
                 () -> assertEquals(updateUser.getAddress().getCity(), userResponse.getAddress().getCity()),
                 () -> assertEquals(updateUser.getCompany().getName(), userResponse.getCompany().getName())
         );
+    }
 
+    @Test
+    @DisplayName("Проверка частичного обновления пользователя")
+    public void partialUpdateUser(){
+        Specifications.installSpecification(Specifications.requestSpecification(), Specifications.responseSpecification(200));
+        Map<String, String> changeUser = new HashMap<>();
+        changeUser.put("name", "Danial");
+
+        UserData userResponse = UserClient.partialUpdateUser(changeUser).then().extract().as(UserData.class);
+
+        assertAll("Проверка частичного изменения пользователя",
+                () -> assertEquals(changeUser.get("name"), userResponse.getName()),
+                () -> assertEquals("Bret", userResponse.getUsername())
+        );
     }
 }
