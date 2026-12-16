@@ -1,4 +1,4 @@
-package com.jsonplaceholder.project.api.models;
+package com.jsonplaceholder.project.models;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -9,7 +9,8 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class GeoData {
-    private String lat;
-    private String lng;
+public class CompanyData {
+    private String name;
+    private String catchPhrase;
+    private String bs;
 }

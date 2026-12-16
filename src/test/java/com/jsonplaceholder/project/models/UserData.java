@@ -1,4 +1,4 @@
-package com.jsonplaceholder.project.api.models;
+package com.jsonplaceholder.project.models;
 
 
 import lombok.AllArgsConstructor;
