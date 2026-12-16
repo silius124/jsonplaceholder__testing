@@ -28,17 +28,23 @@ public class UserClient {
                 .post("/users");
     }
 
-    public static Response updateUser(UserData user){
+    public static Response updateUser(int id, UserData user){
         return given()
                 .body(user)
                 .when()
-                .put("/users/1");
+                .put("/users/" + id);
     }
 
-    public static Response partialUpdateUser(Map<String, String> changeUser){
+    public static Response partialUpdateUser(int id, Map<String, String> changeUser){
         return given()
                 .body(changeUser)
                 .when()
-                .patch("/users/1");
+                .patch("/users/" + id);
+    }
+
+    public static Response deleteUser (int id){
+        return given()
+                .when()
+                .delete("/users/" + id);
     }
 }
