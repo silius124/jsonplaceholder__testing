@@ -32,7 +32,7 @@ public class UsersTest {
         assertAll("Проверка полей пользователя",
                 () -> assertNotNull(user, "Объект пользователя не должен быть null"),
                 () -> assertEquals(1, user.getId()),
-                () -> assertEquals("Leanne Graham",user.getName()),
+                () -> assertEquals("Leanne Graham", user.getName()),
                 () -> assertEquals("Bret", user.getUsername()),
                 () -> assertEquals("Sincere@april.biz", user.getEmail()),
                 () -> assertNotNull(user.getAddress()),
@@ -63,7 +63,7 @@ public class UsersTest {
 
     @Test
     @DisplayName("Проврека несуществующего пользователя")
-    public void getNotExistentUser(){
+    public void getNotExistentUser() {
         Specifications.installSpecification(Specifications.requestSpecification(), Specifications.responseSpecification(404));
 
         UserData user = UserClient.getUserById(-1)
@@ -78,11 +78,11 @@ public class UsersTest {
 
     @Test
     @DisplayName("Проверка создания юзера")
-    public void createUser(){
+    public void createUser() {
         Specifications.installSpecification(Specifications.requestSpecification(), Specifications.responseSpecification(201));
-        UserData user = new UserData(220,"Danil","silius","silius@mail.com", new AddressData("dqdqdwqdq","wwdq", "efwfew", "fewefew", new GeoData("4342434","3432434")), "89081983833", "-", new CompanyData("efefw", "fwefewf", "fewfwew"));
+        UserData user = new UserData(220, "Danil", "silius", "silius@mail.com", new AddressData("dqdqdwqdq", "wwdq", "efwfew", "fewefew", new GeoData("4342434", "3432434")), "89081983833", "-", new CompanyData("efefw", "fwefewf", "fewfwew"));
 
-        UserData userResponse =  UserClient.createUser(user).then().extract().as(UserData.class);
+        UserData userResponse = UserClient.createUser(user).then().extract().as(UserData.class);
 
         assertAll("Проверка созданного пользователя",
                 () -> assertEquals(user.getName(), userResponse.getName()),
@@ -94,12 +94,12 @@ public class UsersTest {
 
     @Test
     @DisplayName("Проверка полного обновления пользователя")
-    public void updateUser(){
+    public void updateUser() {
         Specifications.installSpecification(Specifications.requestSpecification(), Specifications.responseSpecification(200));
         Faker faker = new Faker();
-        UserData updateUser = new UserData(1, faker.name().name(), faker.funnyName().name(),faker.internet().emailAddress(), new AddressData(faker.address().streetName(),faker.address().citySuffix(),faker.address().city(), faker.address().zipCode(),new GeoData(faker.number().randomDouble(10,-10,100)+"", faker.number().randomDouble(10,-10,100)+"")),faker.phoneNumber().phoneNumber(),faker.internet().domainName(),new CompanyData(faker.company().name(),faker.company().catchPhrase(),faker.company().bs()));
+        UserData updateUser = new UserData(1, faker.name().name(), faker.funnyName().name(), faker.internet().emailAddress(), new AddressData(faker.address().streetName(), faker.address().citySuffix(), faker.address().city(), faker.address().zipCode(), new GeoData(faker.number().randomDouble(10, -10, 100) + "", faker.number().randomDouble(10, -10, 100) + "")), faker.phoneNumber().phoneNumber(), faker.internet().domainName(), new CompanyData(faker.company().name(), faker.company().catchPhrase(), faker.company().bs()));
 
-        UserData userResponse = UserClient.updateUser(updateUser).then().extract().as(UserData.class);
+        UserData userResponse = UserClient.updateUser(1, updateUser).then().extract().as(UserData.class);
 
         assertAll("Проверка полного изменения пользователя",
                 () -> assertEquals(updateUser.getName(), userResponse.getName()),
@@ -114,16 +114,35 @@ public class UsersTest {
 
     @Test
     @DisplayName("Проверка частичного обновления пользователя")
-    public void partialUpdateUser(){
+    public void partialUpdateUser() {
         Specifications.installSpecification(Specifications.requestSpecification(), Specifications.responseSpecification(200));
         Map<String, String> changeUser = new HashMap<>();
         changeUser.put("name", "Danial");
 
-        UserData userResponse = UserClient.partialUpdateUser(changeUser).then().extract().as(UserData.class);
+        UserData userResponse = UserClient.partialUpdateUser(1, changeUser).then().extract().as(UserData.class);
 
         assertAll("Проверка частичного изменения пользователя",
                 () -> assertEquals(changeUser.get("name"), userResponse.getName()),
                 () -> assertEquals("Bret", userResponse.getUsername())
         );
+    }
+
+    @Test
+    @DisplayName("Проверка удаления пользователя")
+    public void deleteUser() {
+        Specifications.installSpecification(Specifications.requestSpecification(), Specifications.responseSpecification(200));
+
+        UserData response = UserClient.deleteUser(1).then().extract().as(UserData.class);
+
+        assertAll("Проверка удаления пользователя",
+                () -> assertNull(response.getName()),
+                () -> assertNull(response.getUsername()),
+                () -> assertNull(response.getId()),
+                () -> assertNull(response.getEmail()),
+                () -> assertNull(response.getPhone()),
+                () -> assertNull(response.getCompany()),
+                () -> assertNull(response.getAddress())
+        );
+
     }
 }
